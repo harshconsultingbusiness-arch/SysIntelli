@@ -1,0 +1,526 @@
+import { useState } from "react";
+
+const data = {
+  company: "SysIntelli",
+  tagline: "Empowering enterprises with scalable, AI-driven digital solutions",
+  founded: "2005",
+  hq: "San Diego, CA (with India operations)",
+  sections: [
+    {
+      id: "what",
+      icon: "🏢",
+      label: "What They Do",
+      color: "#00C9A7",
+      content: {
+        type: "bullets",
+        items: [
+          { heading: "Core Business", text: "IT services & outsourcing firm founded in 2005 — application development, QA testing, cloud, data, and infrastructure services for mid-to-large enterprises." },
+          { heading: "Target Clients", text: "Mid-market & enterprise companies in the US needing offshore-blended IT delivery, with India as their dev center." },
+          { heading: "Problem Solved", text: "Enterprises that need reliable, cost-effective software development without building in-house teams. SysIntelli acts as a build-operate-transfer ODC (Offshore Development Center) partner." },
+          { heading: "Core Strength", text: "Oracle, SAP, J2EE, Microsoft Azure stack expertise + ODC model where they set up, run, and eventually transfer dedicated dev teams to clients." },
+        ]
+      }
+    },
+    {
+      id: "money",
+      icon: "💰",
+      label: "How They Earn",
+      color: "#FFB347",
+      content: {
+        type: "table",
+        rows: [
+          { stream: "T&M Contracts", type: "Primary", model: "Hourly/daily billing for dev/QA resources", signal: "🔴 Low margin risk" },
+          { stream: "ODC Setup & Transfer", type: "Primary", model: "Project fee + monthly management fee", signal: "🟢 High stickiness" },
+          { stream: "Managed IT Services", type: "Secondary", model: "Monthly retainer for infra + support", signal: "🟡 Underexplored" },
+          { stream: "ERP Consulting", type: "Secondary", model: "Oracle / SAP project fees", signal: "🟡 Niche" },
+          { stream: "AI/ML Projects", type: "Emerging", model: "Project-based, likely low volume", signal: "🟢 Big opportunity" },
+          { stream: "SBA PPP Loan", type: "One-time", model: "$1–2M received — not revenue", signal: "⚪ Capital only" },
+        ],
+        headers: ["Revenue Stream", "Type", "Model", "Signal"]
+      }
+    },
+    {
+      id: "good",
+      icon: "✅",
+      label: "What's Working",
+      color: "#4CAF50",
+      content: {
+        type: "cards",
+        items: [
+          { title: "20-Year Track Record", desc: "Founded 2005 — longevity signals reliability. Rare in the crowded IT services space. Clients stay because they trust them." },
+          { title: "ODC Model is Differentiated", desc: "Build-operate-transfer offshore centers are genuinely hard to execute. This is a defensible, high-value offering." },
+          { title: "Strong Tech Stack Depth", desc: "Oracle, SAP, Azure, Kubernetes, IBM InfoSphere — they can handle enterprise-grade complexity, not just CRUD apps." },
+          { title: "Funded (SBA + private round)", desc: "Has external validation and capital to invest in growth. Not just bootstrapped." },
+          { title: "AI Positioning in Tagline", desc: "'AI-driven digital solutions' shows they're adapting messaging to market demand — smart move for 2024–25." },
+        ]
+      }
+    },
+    {
+      id: "weak",
+      icon: "⚠️",
+      label: "Where They Fall Short",
+      color: "#FF5252",
+      content: {
+        type: "bullets",
+        items: [
+          { heading: "Website is Broken for Leads", text: "Entire site is a JS app that doesn't render without JavaScript — Google crawls nothing. Zero SEO value. This is a critical technical failure for a company selling web development." },
+          { heading: "Positioning is Generic", text: "'Empowering enterprises with scalable AI solutions' could be any of 10,000 IT firms. No unique POV, no memorable differentiation." },
+          { heading: "No Social Proof Visible", text: "No case studies, client logos, testimonials, or success metrics on the homepage. Zero credibility signals for cold visitors." },
+          { heading: "Ranked 104,297th on Tracxn", text: "Out of 109,514 active competitors — this places them in the bottom 5% by visibility. They are invisible in market." },
+          { heading: "Weak Lead Generation", text: "No chatbot, no demo booking, no content marketing. The funnel appears to be 100% referral/relationships — fragile." },
+          { heading: "No Thought Leadership", text: "No blog, no LinkedIn content engine, no whitepapers. Missing the top of the funnel entirely." },
+        ]
+      }
+    },
+    {
+      id: "leaks",
+      icon: "🚰",
+      label: "Revenue Leaks",
+      color: "#9C27B0",
+      content: {
+        type: "leak",
+        items: [
+          { leak: "SEO Dead Zone", impact: "High", detail: "JS-only site means zero organic traffic. Every potential client searching for their services finds a competitor instead." },
+          { leak: "No Retainer Packaging", impact: "High", detail: "Project-based work ends. Lack of packaged managed services means revenue resets with every new engagement." },
+          { leak: "Missing AI Upsell Path", impact: "Medium", detail: "They mention AI in their tagline but no AI-specific services are visible. Existing clients aren't being upsold." },
+          { leak: "No Partner Ecosystem", impact: "Medium", detail: "No visible AWS/Azure/Salesforce partnerships. These partnerships drive inbound referrals and credibility." },
+          { leak: "Talent Churn Risk", impact: "High", detail: "ODC model depends on keeping people. ZoomInfo flags 'very low activity' — potential stagnation or attrition." },
+        ]
+      }
+    },
+    {
+      id: "opps",
+      icon: "🚀",
+      label: "Growth Opportunities",
+      color: "#2196F3",
+      content: {
+        type: "timeline",
+        phases: [
+          {
+            phase: "Quick Wins",
+            time: "0–30 Days",
+            color: "#00C9A7",
+            items: [
+              "Fix website — add SSR or static pages for SEO. A company selling web dev should have a crawlable site.",
+              "Add 3 client case studies with measurable outcomes on homepage.",
+              "Set up LinkedIn content calendar — 3x/week posts on AI, ODC, and enterprise tech.",
+              "Install HubSpot free CRM + chatbot for lead capture.",
+            ]
+          },
+          {
+            phase: "Mid Improvements",
+            time: "1–3 Months",
+            color: "#FFB347",
+            items: [
+              "Build packaged managed services offerings (Infra Management, QA-as-a-Service, AI Integration Sprint).",
+              "Launch an email nurture sequence for existing clients to cross-sell AI and cloud services.",
+              "Apply for AWS/Azure partner programs for referral volume.",
+              "Create a landing page targeting 'Offshore Development Center India' — high search intent keyword.",
+            ]
+          },
+          {
+            phase: "Bigger Strategy",
+            time: "3–12 Months",
+            color: "#FF5252",
+            items: [
+              "Build a vertical focus: pick 2 industries (e.g., Healthcare + Fintech) and create tailored service packages.",
+              "Launch an AI Automation practice — workflow automation + LLM integration for enterprise clients.",
+              "Hire a dedicated BD/sales role to run outbound — currently appears fully referral-dependent.",
+              "Invest in Clutch/G2 reviews and ranking — currently invisible on review platforms.",
+            ]
+          }
+        ]
+      }
+    },
+    {
+      id: "pitch",
+      icon: "🤝",
+      label: "How We Can Help",
+      color: "#FF9800",
+      content: {
+        type: "map",
+        items: [
+          { problem: "JS-only site → zero SEO", solution: "Website Rebuild", service: "Next.js SSR site with proper SEO architecture, CMS, and lead capture" },
+          { problem: "No CRM / lead tracking", solution: "CRM Setup", service: "Zoho CRM or HubSpot implementation with pipeline automation" },
+          { problem: "No lead nurture / email flows", solution: "Marketing Automation", service: "Email sequences, drip campaigns, chatbot integration" },
+          { problem: "No AI service offering", solution: "AI Integration Sprint", service: "Build their own AI-powered products to upsell to clients" },
+          { problem: "Missing analytics", solution: "Business Intelligence", service: "GA4, HubSpot dashboards, Looker for business reporting" },
+        ]
+      }
+    },
+    {
+      id: "summary",
+      icon: "📋",
+      label: "5-Line Summary",
+      color: "#607D8B",
+      content: {
+        type: "summary",
+        lines: [
+          { label: "What They Do", text: "20-year-old IT services firm offering application dev, ODC setups, cloud, QA, and AI solutions to US enterprises from an India delivery model." },
+          { label: "How They Earn", text: "Primarily T&M project contracts and ODC management fees; emerging AI/ML work. Secondary revenue from ERP consulting and infra services." },
+          { label: "What's Broken", text: "Website is effectively invisible to Google, positioning is generic, no social proof, no outbound funnel, ranked in bottom 5% of IT firms by market visibility." },
+          { label: "Biggest Opportunity", text: "Fix SEO + launch AI practice + package managed services = potential to 3x inbound pipeline within 6 months." },
+          { label: "Where We Fit", text: "We can rebuild their digital presence, implement a CRM/automation stack, and help them productize AI services — turning a referral-only business into a scalable growth engine." },
+        ]
+      }
+    },
+    {
+      id: "sales",
+      icon: "🎯",
+      label: "Sales Angle",
+      color: "#E91E63",
+      content: {
+        type: "sales",
+        hook: "\"You've been building software for enterprises for 20 years — but your own website can't be found on Google. Let's fix that first.\"",
+        pain: "Their core contradiction: they sell web development and digital transformation, yet their own site has zero SEO, no lead capture, and no social proof. This is a credibility gap that costs them deals every week.",
+        attention: "Lead with the SEO audit — show them that their site returns nothing in Google for their own service keywords. This is instantly verifiable and impossible to dismiss.",
+        angle: [
+          "Open with a free website audit showing the JS rendering issue and zero organic keywords.",
+          "Frame it as: 'Your competitors are ranking for searches your ideal clients are making right now — you're invisible.'",
+          "Offer a quick win: 'We can fix this in 30 days and start generating inbound leads for the first time.'",
+          "Then bridge to CRM + automation: 'Once leads come in, you need a system to capture and nurture them.'",
+        ]
+      }
+    }
+  ]
+};
+
+const SectionContent = ({ section }) => {
+  const { content } = section;
+
+  if (content.type === "bullets") {
+    return (
+      <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+        {content.items.map((item, i) => (
+          <div key={i} style={{
+            display: "flex", gap: "14px", padding: "14px 18px",
+            background: "rgba(255,255,255,0.04)", borderRadius: "10px",
+            borderLeft: `3px solid ${section.color}`
+          }}>
+            <div>
+              <span style={{ color: section.color, fontWeight: 700, fontFamily: "'DM Mono', monospace", fontSize: "13px" }}>{item.heading}: </span>
+              <span style={{ color: "#CBD5E1", fontSize: "14px", lineHeight: 1.6 }}>{item.text}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (content.type === "table") {
+    return (
+      <div style={{ overflowX: "auto" }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "13px" }}>
+          <thead>
+            <tr>
+              {content.headers.map((h, i) => (
+                <th key={i} style={{
+                  padding: "10px 14px", textAlign: "left",
+                  color: section.color, fontFamily: "'DM Mono', monospace",
+                  borderBottom: `1px solid ${section.color}40`, fontSize: "12px",
+                  letterSpacing: "0.08em", textTransform: "uppercase"
+                }}>{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {content.rows.map((row, i) => (
+              <tr key={i} style={{ background: i % 2 === 0 ? "rgba(255,255,255,0.02)" : "transparent" }}>
+                <td style={{ padding: "11px 14px", color: "#F1F5F9", fontWeight: 600 }}>{row.stream}</td>
+                <td style={{ padding: "11px 14px", color: "#94A3B8" }}>{row.type}</td>
+                <td style={{ padding: "11px 14px", color: "#CBD5E1" }}>{row.model}</td>
+                <td style={{ padding: "11px 14px" }}>{row.signal}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+
+  if (content.type === "cards") {
+    return (
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "12px" }}>
+        {content.items.map((item, i) => (
+          <div key={i} style={{
+            padding: "16px", background: "rgba(255,255,255,0.04)",
+            borderRadius: "12px", border: `1px solid ${section.color}30`
+          }}>
+            <div style={{ color: section.color, fontWeight: 700, fontSize: "13px", marginBottom: "8px" }}>{item.title}</div>
+            <div style={{ color: "#94A3B8", fontSize: "13px", lineHeight: 1.6 }}>{item.desc}</div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (content.type === "leak") {
+    const impactColor = { High: "#FF5252", Medium: "#FFB347", Low: "#4CAF50" };
+    return (
+      <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+        {content.items.map((item, i) => (
+          <div key={i} style={{
+            display: "flex", alignItems: "flex-start", gap: "14px",
+            padding: "14px 18px", background: "rgba(255,255,255,0.04)",
+            borderRadius: "10px", borderLeft: `3px solid ${impactColor[item.impact]}`
+          }}>
+            <div style={{ flex: 1 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "4px" }}>
+                <span style={{ color: "#F1F5F9", fontWeight: 700, fontSize: "14px" }}>{item.leak}</span>
+                <span style={{
+                  background: `${impactColor[item.impact]}20`, color: impactColor[item.impact],
+                  fontSize: "11px", fontWeight: 700, padding: "2px 8px", borderRadius: "99px",
+                  fontFamily: "'DM Mono', monospace"
+                }}>{item.impact} Impact</span>
+              </div>
+              <div style={{ color: "#94A3B8", fontSize: "13px", lineHeight: 1.6 }}>{item.detail}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (content.type === "timeline") {
+    return (
+      <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+        {content.phases.map((phase, i) => (
+          <div key={i} style={{
+            padding: "18px 20px", background: "rgba(255,255,255,0.04)",
+            borderRadius: "12px", borderTop: `3px solid ${phase.color}`
+          }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "14px" }}>
+              <span style={{ color: phase.color, fontWeight: 800, fontSize: "15px" }}>{phase.phase}</span>
+              <span style={{
+                background: `${phase.color}20`, color: phase.color,
+                fontSize: "11px", fontWeight: 700, padding: "2px 10px",
+                borderRadius: "99px", fontFamily: "'DM Mono', monospace"
+              }}>{phase.time}</span>
+            </div>
+            <ul style={{ margin: 0, padding: "0 0 0 18px", display: "flex", flexDirection: "column", gap: "8px" }}>
+              {phase.items.map((item, j) => (
+                <li key={j} style={{ color: "#CBD5E1", fontSize: "13px", lineHeight: 1.6 }}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (content.type === "map") {
+    return (
+      <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+        {content.items.map((item, i) => (
+          <div key={i} style={{
+            display: "grid", gridTemplateColumns: "1fr auto 1fr",
+            alignItems: "center", gap: "14px",
+            padding: "14px 18px", background: "rgba(255,255,255,0.04)", borderRadius: "10px"
+          }}>
+            <div style={{ color: "#FF5252", fontSize: "13px" }}>❌ {item.problem}</div>
+            <div style={{
+              background: `${section.color}20`, color: section.color,
+              fontSize: "12px", fontWeight: 700, padding: "4px 12px",
+              borderRadius: "99px", whiteSpace: "nowrap", fontFamily: "'DM Mono', monospace"
+            }}>→ {item.solution}</div>
+            <div style={{ color: "#4CAF50", fontSize: "13px" }}>✅ {item.service}</div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (content.type === "summary") {
+    return (
+      <div style={{ display: "flex", flexDirection: "column", gap: "0" }}>
+        {content.lines.map((line, i) => (
+          <div key={i} style={{
+            display: "flex", gap: "16px", padding: "14px 18px",
+            borderBottom: i < content.lines.length - 1 ? "1px solid rgba(255,255,255,0.06)" : "none"
+          }}>
+            <div style={{
+              minWidth: "140px", color: section.color, fontWeight: 700,
+              fontSize: "12px", fontFamily: "'DM Mono', monospace",
+              textTransform: "uppercase", letterSpacing: "0.06em",
+              paddingTop: "2px"
+            }}>{line.label}</div>
+            <div style={{ color: "#CBD5E1", fontSize: "14px", lineHeight: 1.7 }}>{line.text}</div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (content.type === "sales") {
+    return (
+      <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+        <div style={{
+          padding: "20px 24px", background: `${section.color}12`,
+          borderRadius: "12px", border: `1px solid ${section.color}40`
+        }}>
+          <div style={{ color: section.color, fontWeight: 800, fontSize: "15px", marginBottom: "8px", fontFamily: "'DM Mono', monospace" }}>OPENING LINE</div>
+          <div style={{ color: "#F1F5F9", fontSize: "15px", lineHeight: 1.7, fontStyle: "italic" }}>{content.hook}</div>
+        </div>
+        <div style={{ padding: "16px 18px", background: "rgba(255,255,255,0.04)", borderRadius: "10px", borderLeft: "3px solid #FF5252" }}>
+          <div style={{ color: "#FF5252", fontWeight: 700, fontSize: "12px", marginBottom: "8px", fontFamily: "'DM Mono', monospace", letterSpacing: "0.06em" }}>CORE PAIN POINT</div>
+          <div style={{ color: "#CBD5E1", fontSize: "14px", lineHeight: 1.7 }}>{content.pain}</div>
+        </div>
+        <div style={{ padding: "16px 18px", background: "rgba(255,255,255,0.04)", borderRadius: "10px", borderLeft: "3px solid #FFB347" }}>
+          <div style={{ color: "#FFB347", fontWeight: 700, fontSize: "12px", marginBottom: "8px", fontFamily: "'DM Mono', monospace", letterSpacing: "0.06em" }}>ATTENTION GRABBER</div>
+          <div style={{ color: "#CBD5E1", fontSize: "14px", lineHeight: 1.7 }}>{content.attention}</div>
+        </div>
+        <div style={{ padding: "16px 18px", background: "rgba(255,255,255,0.04)", borderRadius: "10px", borderLeft: "3px solid #4CAF50" }}>
+          <div style={{ color: "#4CAF50", fontWeight: 700, fontSize: "12px", marginBottom: "12px", fontFamily: "'DM Mono', monospace", letterSpacing: "0.06em" }}>APPROACH SEQUENCE</div>
+          <ol style={{ margin: 0, padding: "0 0 0 18px", display: "flex", flexDirection: "column", gap: "8px" }}>
+            {content.angle.map((a, i) => (
+              <li key={i} style={{ color: "#CBD5E1", fontSize: "14px", lineHeight: 1.6 }}>{a}</li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    );
+  }
+
+  return null;
+};
+
+export default function App() {
+  const [active, setActive] = useState("what");
+
+  const activeSection = data.sections.find(s => s.id === active);
+
+  return (
+    <div style={{
+      fontFamily: "'DM Sans', 'Segoe UI', sans-serif",
+      background: "#0A0F1E",
+      minHeight: "100vh",
+      color: "#F1F5F9",
+      padding: "0",
+    }}>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@700;800&display=swap');
+        * { box-sizing: border-box; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0A0F1E; }
+        ::-webkit-scrollbar-thumb { background: #1E2D40; border-radius: 3px; }
+        .nav-btn { transition: all 0.18s ease; cursor: pointer; }
+        .nav-btn:hover { transform: translateY(-1px); }
+      `}</style>
+
+      {/* Header */}
+      <div style={{
+        background: "linear-gradient(135deg, #0D1B2A 0%, #0A0F1E 60%, #0D1425 100%)",
+        borderBottom: "1px solid rgba(255,255,255,0.07)",
+        padding: "28px 32px 24px",
+      }}>
+        <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
+          <div style={{
+            display: "flex", alignItems: "flex-start", justifyContent: "space-between",
+            flexWrap: "wrap", gap: "16px"
+          }}>
+            <div>
+              <div style={{
+                fontFamily: "'DM Mono', monospace", fontSize: "11px",
+                color: "#00C9A7", letterSpacing: "0.15em", textTransform: "uppercase",
+                marginBottom: "6px"
+              }}>Big 4 Strategy Analysis</div>
+              <div style={{
+                fontFamily: "'Playfair Display', serif",
+                fontSize: "clamp(26px, 4vw, 38px)", fontWeight: 800,
+                lineHeight: 1.1, color: "#FFFFFF",
+              }}>
+                SysIntelli
+                <span style={{ color: "#00C9A7" }}>.</span>
+              </div>
+              <div style={{ color: "#64748B", fontSize: "13px", marginTop: "6px", fontFamily: "'DM Mono', monospace" }}>
+                sysintelli.com · Founded 2005 · San Diego, CA
+              </div>
+            </div>
+            <div style={{ display: "flex", gap: "24px", flexWrap: "wrap" }}>
+              {[
+                { label: "Services", value: "8+" },
+                { label: "Founded", value: "2005" },
+                { label: "Model", value: "ODC" },
+                { label: "Stack", value: "Azure" },
+              ].map((stat, i) => (
+                <div key={i} style={{ textAlign: "center" }}>
+                  <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "22px", fontWeight: 700, color: "#00C9A7" }}>{stat.value}</div>
+                  <div style={{ color: "#64748B", fontSize: "11px", fontFamily: "'DM Mono', monospace", letterSpacing: "0.08em" }}>{stat.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Nav */}
+      <div style={{
+        background: "#0D1425",
+        borderBottom: "1px solid rgba(255,255,255,0.06)",
+        padding: "0 32px",
+        overflowX: "auto",
+      }}>
+        <div style={{
+          maxWidth: "1100px", margin: "0 auto",
+          display: "flex", gap: "0",
+        }}>
+          {data.sections.map(s => (
+            <button
+              key={s.id}
+              className="nav-btn"
+              onClick={() => setActive(s.id)}
+              style={{
+                background: "none", border: "none",
+                padding: "14px 16px", cursor: "pointer",
+                fontFamily: "'DM Sans', sans-serif",
+                fontSize: "13px", fontWeight: active === s.id ? 700 : 500,
+                color: active === s.id ? s.color : "#64748B",
+                borderBottom: active === s.id ? `2px solid ${s.color}` : "2px solid transparent",
+                whiteSpace: "nowrap",
+                transition: "all 0.18s ease",
+              }}
+            >
+              <span style={{ marginRight: "6px" }}>{s.icon}</span>
+              {s.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Content */}
+      <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "32px" }}>
+        {activeSection && (
+          <div>
+            <div style={{ display: "flex", alignItems: "center", gap: "14px", marginBottom: "24px" }}>
+              <div style={{
+                width: "44px", height: "44px", borderRadius: "12px",
+                background: `${activeSection.color}18`,
+                border: `1px solid ${activeSection.color}40`,
+                display: "flex", alignItems: "center", justifyContent: "center",
+                fontSize: "20px"
+              }}>{activeSection.icon}</div>
+              <div>
+                <div style={{
+                  fontFamily: "'Playfair Display', serif",
+                  fontSize: "22px", fontWeight: 700, color: "#FFFFFF"
+                }}>{activeSection.label}</div>
+                <div style={{ color: activeSection.color, fontFamily: "'DM Mono', monospace", fontSize: "11px", letterSpacing: "0.08em" }}>
+                  SYSINTELLI · B4 ANALYSIS
+                </div>
+              </div>
+            </div>
+            <SectionContent section={activeSection} />
+          </div>
+        )}
+      </div>
+
+      {/* Footer */}
+      <div style={{
+        textAlign: "center", padding: "20px 32px 32px",
+        color: "#334155", fontFamily: "'DM Mono', monospace", fontSize: "11px"
+      }}>
+        Generated by B4 Skill · Big 4 Strategy Framework · {new Date().toLocaleDateString()}
+      </div>
+    </div>
+  );
+}
