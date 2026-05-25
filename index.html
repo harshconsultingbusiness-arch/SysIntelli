@@ -1,104 +1,626 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>SysIntelli Analysis</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #0A0F1E;
-      color: #fff;
-      margin: 0;
-    }
-    .header {
-      padding: 20px;
-      border-bottom: 1px solid #333;
-    }
-    .nav {
-      display: flex;
-      background: #111;
-    }
-    .nav button {
-      padding: 10px 15px;
-      border: none;
-      background: none;
-      color: #aaa;
-      cursor: pointer;
-    }
-    .nav button.active {
-      color: #00C9A7;
-      border-bottom: 2px solid #00C9A7;
-    }
-    .content {
-      padding: 20px;
-    }
-    .card {
-      background: #111;
-      padding: 15px;
-      margin-bottom: 10px;
-      border-radius: 8px;
-    }
-  </style>
-</head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SysIntelli — B4 Strategy Report</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', 'Segoe UI', sans-serif;
+    background: #0A0F1E;
+    color: #F1F5F9;
+    min-height: 100vh;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #0A0F1E; }
+  ::-webkit-scrollbar-thumb { background: #1E2D40; border-radius: 3px; }
 
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0D1B2A 0%, #0A0F1E 60%, #0D1425 100%);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    padding: 28px 32px 24px;
+  }
+  .header-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: flex-start;
+    justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  }
+  .header-label {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: #00C9A7; letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 38px); font-weight: 800;
+    line-height: 1.1; color: #fff;
+  }
+  .header-title span { color: #00C9A7; }
+  .header-sub {
+    color: #64748B; font-size: 13px; margin-top: 6px;
+    font-family: 'DM Mono', monospace;
+  }
+  .stats { display: flex; gap: 24px; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700; color: #00C9A7;
+  }
+  .stat-label {
+    color: #64748B; font-size: 11px;
+    font-family: 'DM Mono', monospace; letter-spacing: 0.08em;
+  }
+
+  /* NAV */
+  .nav-bar {
+    background: #0D1425;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 0 32px; overflow-x: auto;
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; gap: 0;
+  }
+  .nav-btn {
+    background: none; border: none; border-bottom: 2px solid transparent;
+    padding: 14px 16px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    color: #64748B; white-space: nowrap;
+    transition: all 0.18s ease;
+  }
+  .nav-btn:hover { transform: translateY(-1px); color: #CBD5E1; }
+  .nav-btn.active { font-weight: 700; }
+  .nav-btn .nav-icon { margin-right: 6px; }
+
+  /* CONTENT */
+  .content {
+    max-width: 1100px; margin: 0 auto; padding: 32px;
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 24px;
+  }
+  .section-icon-box {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700; color: #fff;
+  }
+  .section-sub {
+    font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em;
+  }
+
+  /* BULLETS */
+  .bullets { display: flex; flex-direction: column; gap: 14px; }
+  .bullet-item {
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px; border-left: 3px solid var(--accent);
+    font-size: 14px; line-height: 1.6; color: #CBD5E1;
+  }
+  .bullet-heading { font-weight: 700; font-family: 'DM Mono', monospace; font-size: 13px; }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    padding: 10px 14px; text-align: left;
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  tbody tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+  tbody td { padding: 11px 14px; }
+  .td-stream { color: #F1F5F9; font-weight: 600; }
+  .td-type { color: #94A3B8; }
+  .td-model { color: #CBD5E1; }
+
+  /* CARDS */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .card {
+    padding: 16px; background: rgba(255,255,255,0.04);
+    border-radius: 12px; border: 1px solid rgba(255,255,255,0.07);
+  }
+  .card-title { font-weight: 700; font-size: 13px; margin-bottom: 8px; }
+  .card-desc { color: #94A3B8; font-size: 13px; line-height: 1.6; }
+
+  /* LEAKS */
+  .leaks { display: flex; flex-direction: column; gap: 12px; }
+  .leak-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 14px 18px; background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+  }
+  .leak-name { color: #F1F5F9; font-weight: 700; font-size: 14px; }
+  .leak-badge {
+    font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 99px;
+    font-family: 'DM Mono', monospace;
+    display: inline-block; margin-left: 8px;
+  }
+  .leak-detail { color: #94A3B8; font-size: 13px; line-height: 1.6; margin-top: 4px; }
+  .impact-high { background: rgba(255,82,82,0.12); color: #FF5252; border-left: 3px solid #FF5252; }
+  .impact-medium { background: rgba(255,179,71,0.12); color: #FFB347; border-left: 3px solid #FFB347; }
+  .badge-high { background: rgba(255,82,82,0.18); color: #FF5252; }
+  .badge-medium { background: rgba(255,179,71,0.18); color: #FFB347; }
+
+  /* TIMELINE */
+  .timeline { display: flex; flex-direction: column; gap: 20px; }
+  .phase-block {
+    padding: 18px 20px; background: rgba(255,255,255,0.04); border-radius: 12px;
+  }
+  .phase-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .phase-name { font-weight: 800; font-size: 15px; }
+  .phase-badge {
+    font-size: 11px; font-weight: 700; padding: 2px 10px;
+    border-radius: 99px; font-family: 'DM Mono', monospace;
+  }
+  .phase-list { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+  .phase-list li { color: #CBD5E1; font-size: 13px; line-height: 1.6; }
+
+  /* MAP */
+  .map { display: flex; flex-direction: column; gap: 12px; }
+  .map-row {
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    align-items: center; gap: 14px;
+    padding: 14px 18px; background: rgba(255,255,255,0.04); border-radius: 10px;
+  }
+  .map-problem { color: #FF5252; font-size: 13px; }
+  .map-solution {
+    font-size: 12px; font-weight: 700; padding: 4px 12px;
+    border-radius: 99px; white-space: nowrap;
+    font-family: 'DM Mono', monospace;
+  }
+  .map-service { color: #4CAF50; font-size: 13px; }
+
+  /* SUMMARY */
+  .summary { display: flex; flex-direction: column; }
+  .summary-row {
+    display: flex; gap: 16px; padding: 14px 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-label {
+    min-width: 140px; font-weight: 700; font-size: 12px;
+    font-family: 'DM Mono', monospace; text-transform: uppercase;
+    letter-spacing: 0.06em; padding-top: 2px; flex-shrink: 0;
+  }
+  .summary-text { color: #CBD5E1; font-size: 14px; line-height: 1.7; }
+
+  /* SALES */
+  .sales { display: flex; flex-direction: column; gap: 20px; }
+  .sales-hook {
+    padding: 20px 24px; border-radius: 12px;
+  }
+  .sales-box { padding: 16px 18px; background: rgba(255,255,255,0.04); border-radius: 10px; }
+  .sales-box-label {
+    font-weight: 700; font-size: 12px; margin-bottom: 8px;
+    font-family: 'DM Mono', monospace; letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .sales-box-text { color: #CBD5E1; font-size: 14px; line-height: 1.7; }
+  .hook-text { color: #F1F5F9; font-size: 15px; line-height: 1.7; font-style: italic; }
+  .sales-list { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+  .sales-list li { color: #CBD5E1; font-size: 14px; line-height: 1.6; }
+
+  /* SECTION PANEL */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center; padding: 20px 32px 32px;
+    color: #334155; font-family: 'DM Mono', monospace; font-size: 11px;
+  }
+
+  @media (max-width: 600px) {
+    .map-row { grid-template-columns: 1fr; }
+    .header { padding: 20px 16px 18px; }
+    .nav-bar { padding: 0 8px; }
+    .content { padding: 20px 16px; }
+  }
+</style>
+</head>
 <body>
 
+<!-- HEADER -->
 <div class="header">
-  <h1>SysIntelli</h1>
-  <p>Big 4 Strategy Analysis</p>
+  <div class="header-inner">
+    <div>
+      <div class="header-label">Big 4 Strategy Analysis</div>
+      <div class="header-title">SysIntelli<span>.</span></div>
+      <div class="header-sub">sysintelli.com · Founded 2005 · San Diego, CA</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-value">8+</div><div class="stat-label">Services</div></div>
+      <div class="stat"><div class="stat-value">2005</div><div class="stat-label">Founded</div></div>
+      <div class="stat"><div class="stat-value">ODC</div><div class="stat-label">Model</div></div>
+      <div class="stat"><div class="stat-value">Azure</div><div class="stat-label">Stack</div></div>
+    </div>
+  </div>
 </div>
 
-<div class="nav">
-  <button onclick="show('what')" class="active">What They Do</button>
-  <button onclick="show('money')">Revenue</button>
-  <button onclick="show('weak')">Weakness</button>
-  <button onclick="show('opps')">Opportunities</button>
+<!-- NAV -->
+<div class="nav-bar">
+  <div class="nav-inner" id="navBar">
+    <button class="nav-btn active" data-target="what" style="--c:#00C9A7; color:#00C9A7; border-bottom-color:#00C9A7;">
+      <span class="nav-icon">🏢</span>What They Do
+    </button>
+    <button class="nav-btn" data-target="money" style="--c:#FFB347;">
+      <span class="nav-icon">💰</span>How They Earn
+    </button>
+    <button class="nav-btn" data-target="good" style="--c:#4CAF50;">
+      <span class="nav-icon">✅</span>What's Working
+    </button>
+    <button class="nav-btn" data-target="weak" style="--c:#FF5252;">
+      <span class="nav-icon">⚠️</span>Where They Fall Short
+    </button>
+    <button class="nav-btn" data-target="leaks" style="--c:#9C27B0;">
+      <span class="nav-icon">🚰</span>Revenue Leaks
+    </button>
+    <button class="nav-btn" data-target="opps" style="--c:#2196F3;">
+      <span class="nav-icon">🚀</span>Growth Opportunities
+    </button>
+    <button class="nav-btn" data-target="pitch" style="--c:#FF9800;">
+      <span class="nav-icon">🤝</span>How We Can Help
+    </button>
+    <button class="nav-btn" data-target="summary" style="--c:#607D8B;">
+      <span class="nav-icon">📋</span>5-Line Summary
+    </button>
+    <button class="nav-btn" data-target="sales" style="--c:#E91E63;">
+      <span class="nav-icon">🎯</span>Sales Angle
+    </button>
+  </div>
 </div>
 
-<div class="content" id="content"></div>
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- WHAT THEY DO -->
+  <div class="panel active" id="panel-what">
+    <div class="section-header">
+      <div class="section-icon-box" style="background:rgba(0,201,167,0.1);border:1px solid rgba(0,201,167,0.25);">🏢</div>
+      <div>
+        <div class="section-title">What They Do</div>
+        <div class="section-sub" style="color:#00C9A7;">SYSINTELLI · B4 ANALYSIS</div>
+      </div>
+    </div>
+    <div class="bullets" style="--accent:#00C9A7;">
+      <div class="bullet-item"><span class="bullet-heading" style="color:#00C9A7;">Core Business: </span>IT services &amp; outsourcing firm founded in 2005 — application development, QA testing, cloud, data, and infrastructure services for mid-to-large enterprises.</div>
+      <div class="bullet-item"><span class="bullet-heading" style="color:#00C9A7;">Target Clients: </span>Mid-market &amp; enterprise companies in the US needing offshore-blended IT delivery, with India as their dev center.</div>
+      <div class="bullet-item"><span class="bullet-heading" style="color:#00C9A7;">Problem Solved: </span>Enterprises that need reliable, cost-effective software development without building in-house teams. SysIntelli acts as a build-operate-transfer ODC (Offshore Development Center) partner.</div>
+      <div class="bullet-item"><span class="bullet-heading" style="color:#00C9A7;">Core Strength: </span>Oracle, SAP, J2EE, Microsoft Azure stack expertise + ODC model where they set up, run, and eventually transfer dedicated dev teams to clients.</div>
+    </div>
+  </div>
+
+  <!-- HOW THEY EARN -->
+  <div class="panel" id="panel-money">
+    <div class="section-header">
+      <div class="section-icon-box" style="background:rgba(255,179,71,0.1);border:1px solid rgba(255,179,71,0.25);">💰</div>
+      <div>
+        <div class="section-title">How They Earn</div>
+        <div class="section-sub" style="color:#FFB347;">SYSINTELLI · B4 ANALYSIS</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="color:#FFB347;border-bottom-color:rgba(255,179,71,0.3);">Revenue Stream</th>
+            <th style="color:#FFB347;border-bottom-color:rgba(255,179,71,0.3);">Type</th>
+            <th style="color:#FFB347;border-bottom-color:rgba(255,179,71,0.3);">Model</th>
+            <th style="color:#FFB347;border-bottom-color:rgba(255,179,71,0.3);">Signal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="td-stream">T&amp;M Contracts</td><td class="td-type">Primary</td><td class="td-model">Hourly/daily billing for dev/QA resources</td><td>🔴 Low margin risk</td></tr>
+          <tr><td class="td-stream">ODC Setup &amp; Transfer</td><td class="td-type">Primary</td><td class="td-model">Project fee + monthly management fee</td><td>🟢 High stickiness</td></tr>
+          <tr><td class="td-stream">Managed IT Services</td><td class="td-type">Secondary</td><td class="td-model">Monthly retainer for infra + support</td><td>🟡 Underexplored</td></tr>
+          <tr><td class="td-stream">ERP Consulting</td><td class="td-type">Secondary</td><td class="td-model">Oracle / SAP project fees</td><td>🟡 Niche</td></tr>
+          <tr><td class="td-stream">AI/ML Projects</td><td class="td-type">Emerging</td><td class="td-model">Project-based, likely low volume</td><td>🟢 Big opportunity</td></tr>
+          <tr><td class="td-stream">SBA PPP Loan</td><td class="td-type">One-time</td><td class="td-model">$1–2M received — not revenue</td><td>⚪ Capital only</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- WHAT'S WORKING -->
+  <div class="panel" id="panel-good">
+    <div class="section-header">
+      <div class="section-icon-box" style="background:rgba(76,175,80,0.1);border:1px solid rgba(76,175,80,0.25);">✅</div>
+      <div>
+        <div class="section-title">What's Working</div>
+        <div class="section-sub" style="color:#4CAF50;">SYSINTELLI · B4 ANALYSIS</div>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card" style="border-color:rgba(76,175,80,0.2);">
+        <div class="card-title" style="color:#4CAF50;">20-Year Track Record</div>
+        <div class="card-desc">Founded 2005 — longevity signals reliability. Rare in the crowded IT services space. Clients stay because they trust them.</div>
+      </div>
+      <div class="card" style="border-color:rgba(76,175,80,0.2);">
+        <div class="card-title" style="color:#4CAF50;">ODC Model is Differentiated</div>
+        <div class="card-desc">Build-operate-transfer offshore centers are genuinely hard to execute. This is a defensible, high-value offering.</div>
+      </div>
+      <div class="card" style="border-color:rgba(76,175,80,0.2);">
+        <div class="card-title" style="color:#4CAF50;">Strong Tech Stack Depth</div>
+        <div class="card-desc">Oracle, SAP, Azure, Kubernetes, IBM InfoSphere — they can handle enterprise-grade complexity, not just CRUD apps.</div>
+      </div>
+      <div class="card" style="border-color:rgba(76,175,80,0.2);">
+        <div class="card-title" style="color:#4CAF50;">Funded (SBA + private round)</div>
+        <div class="card-desc">Has external validation and capital to invest in growth. Not just bootstrapped.</div>
+      </div>
+      <div class="card" style="border-color:rgba(76,175,80,0.2);">
+        <div class="card-title" style="color:#4CAF50;">AI Positioning in Tagline</div>
+        <div class="card-desc">'AI-driven digital solutions' shows they're adapting messaging to market demand — smart move for 2024–25.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHERE THEY FALL SHORT -->
+  <div class="panel" id="panel-weak">
+    <div class="section-header">
+      <div class="section-icon-box" style="background:rgba(255,82,82,0.1);border:1px solid rgba(255,82,82,0.25);">⚠️</div>
+      <div>
+        <div class="section-title">Where They Fall Short</div>
+        <div class="section-sub" style="color:#FF5252;">SYSINTELLI · B4 ANALYSIS</div>
+      </div>
+    </div>
+    <div class="bullets" style="--accent:#FF5252;">
+      <div class="bullet-item" style="border-left-color:#FF5252;"><span class="bullet-heading" style="color:#FF5252;">Website is Broken for Leads: </span>Entire site is a JS app that doesn't render without JavaScript — Google crawls nothing. Zero SEO value. This is a critical technical failure for a company selling web development.</div>
+      <div class="bullet-item" style="border-left-color:#FF5252;"><span class="bullet-heading" style="color:#FF5252;">Positioning is Generic: </span>'Empowering enterprises with scalable AI solutions' could be any of 10,000 IT firms. No unique POV, no memorable differentiation.</div>
+      <div class="bullet-item" style="border-left-color:#FF5252;"><span class="bullet-heading" style="color:#FF5252;">No Social Proof Visible: </span>No case studies, client logos, testimonials, or success metrics on the homepage. Zero credibility signals for cold visitors.</div>
+      <div class="bullet-item" style="border-left-color:#FF5252;"><span class="bullet-heading" style="color:#FF5252;">Ranked 104,297th on Tracxn: </span>Out of 109,514 active competitors — this places them in the bottom 5% by visibility. They are invisible in market.</div>
+      <div class="bullet-item" style="border-left-color:#FF5252;"><span class="bullet-heading" style="color:#FF5252;">Weak Lead Generation: </span>No chatbot, no demo booking, no content marketing. The funnel appears to be 100% referral/relationships — fragile.</div>
+      <div class="bullet-item" style="border-left-color:#FF5252;"><span class="bullet-heading" style="color:#FF5252;">No Thought Leadership: </span>No blog, no LinkedIn content engine, no whitepapers. Missing the top of the funnel entirely.</div>
+    </div>
+  </div>
+
+  <!-- REVENUE LEAKS -->
+  <div class="panel" id="panel-leaks">
+    <div class="section-header">
+      <div class="section-icon-box" style="background:rgba(156,39,176,0.1);border:1px solid rgba(156,39,176,0.25);">🚰</div>
+      <div>
+        <div class="section-title">Revenue Leaks</div>
+        <div class="section-sub" style="color:#9C27B0;">SYSINTELLI · B4 ANALYSIS</div>
+      </div>
+    </div>
+    <div class="leaks">
+      <div class="leak-item impact-high">
+        <div style="flex:1;">
+          <div><span class="leak-name">SEO Dead Zone</span><span class="leak-badge badge-high">High Impact</span></div>
+          <div class="leak-detail">JS-only site means zero organic traffic. Every potential client searching for their services finds a competitor instead.</div>
+        </div>
+      </div>
+      <div class="leak-item impact-high">
+        <div style="flex:1;">
+          <div><span class="leak-name">No Retainer Packaging</span><span class="leak-badge badge-high">High Impact</span></div>
+          <div class="leak-detail">Project-based work ends. Lack of packaged managed services means revenue resets with every new engagement.</div>
+        </div>
+      </div>
+      <div class="leak-item impact-medium">
+        <div style="flex:1;">
+          <div><span class="leak-name">Missing AI Upsell Path</span><span class="leak-badge badge-medium">Medium Impact</span></div>
+          <div class="leak-detail">They mention AI in their tagline but no AI-specific services are visible. Existing clients aren't being upsold.</div>
+        </div>
+      </div>
+      <div class="leak-item impact-medium">
+        <div style="flex:1;">
+          <div><span class="leak-name">No Partner Ecosystem</span><span class="leak-badge badge-medium">Medium Impact</span></div>
+          <div class="leak-detail">No visible AWS/Azure/Salesforce partnerships. These partnerships drive inbound referrals and credibility.</div>
+        </div>
+      </div>
+      <div class="leak-item impact-high">
+        <div style="flex:1;">
+          <div><span class="leak-name">Talent Churn Risk</span><span class="leak-badge badge-high">High Impact</span></div>
+          <div class="leak-detail">ODC model depends on keeping people. ZoomInfo flags 'very low activity' — potential stagnation or attrition.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROWTH OPPORTUNITIES -->
+  <div class="panel" id="panel-opps">
+    <div class="section-header">
+      <div class="section-icon-box" style="background:rgba(33,150,243,0.1);border:1px solid rgba(33,150,243,0.25);">🚀</div>
+      <div>
+        <div class="section-title">Growth Opportunities</div>
+        <div class="section-sub" style="color:#2196F3;">SYSINTELLI · B4 ANALYSIS</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="phase-block" style="border-top:3px solid #00C9A7;">
+        <div class="phase-header">
+          <span class="phase-name" style="color:#00C9A7;">Quick Wins</span>
+          <span class="phase-badge" style="background:rgba(0,201,167,0.15);color:#00C9A7;">0–30 Days</span>
+        </div>
+        <ul class="phase-list">
+          <li>Fix website — add SSR or static pages for SEO. A company selling web dev should have a crawlable site.</li>
+          <li>Add 3 client case studies with measurable outcomes on homepage.</li>
+          <li>Set up LinkedIn content calendar — 3x/week posts on AI, ODC, and enterprise tech.</li>
+          <li>Install HubSpot free CRM + chatbot for lead capture.</li>
+        </ul>
+      </div>
+      <div class="phase-block" style="border-top:3px solid #FFB347;">
+        <div class="phase-header">
+          <span class="phase-name" style="color:#FFB347;">Mid Improvements</span>
+          <span class="phase-badge" style="background:rgba(255,179,71,0.15);color:#FFB347;">1–3 Months</span>
+        </div>
+        <ul class="phase-list">
+          <li>Build packaged managed services offerings (Infra Management, QA-as-a-Service, AI Integration Sprint).</li>
+          <li>Launch an email nurture sequence for existing clients to cross-sell AI and cloud services.</li>
+          <li>Apply for AWS/Azure partner programs for referral volume.</li>
+          <li>Create a landing page targeting 'Offshore Development Center India' — high search intent keyword.</li>
+        </ul>
+      </div>
+      <div class="phase-block" style="border-top:3px solid #FF5252;">
+        <div class="phase-header">
+          <span class="phase-name" style="color:#FF5252;">Bigger Strategy</span>
+          <span class="phase-badge" style="background:rgba(255,82,82,0.15);color:#FF5252;">3–12 Months</span>
+        </div>
+        <ul class="phase-list">
+          <li>Build a vertical focus: pick 2 industries (e.g., Healthcare + Fintech) and create tailored service packages.</li>
+          <li>Launch an AI Automation practice — workflow automation + LLM integration for enterprise clients.</li>
+          <li>Hire a dedicated BD/sales role to run outbound — currently appears fully referral-dependent.</li>
+          <li>Invest in Clutch/G2 reviews and ranking — currently invisible on review platforms.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW WE CAN HELP -->
+  <div class="panel" id="panel-pitch">
+    <div class="section-header">
+      <div class="section-icon-box" style="background:rgba(255,152,0,0.1);border:1px solid rgba(255,152,0,0.25);">🤝</div>
+      <div>
+        <div class="section-title">How We Can Help</div>
+        <div class="section-sub" style="color:#FF9800;">SYSINTELLI · B4 ANALYSIS</div>
+      </div>
+    </div>
+    <div class="map">
+      <div class="map-row">
+        <div class="map-problem">❌ JS-only site → zero SEO</div>
+        <div class="map-solution" style="background:rgba(255,152,0,0.15);color:#FF9800;">→ Website Rebuild</div>
+        <div class="map-service">✅ Next.js SSR site with proper SEO architecture, CMS, and lead capture</div>
+      </div>
+      <div class="map-row">
+        <div class="map-problem">❌ No CRM / lead tracking</div>
+        <div class="map-solution" style="background:rgba(255,152,0,0.15);color:#FF9800;">→ CRM Setup</div>
+        <div class="map-service">✅ Zoho CRM or HubSpot implementation with pipeline automation</div>
+      </div>
+      <div class="map-row">
+        <div class="map-problem">❌ No lead nurture / email flows</div>
+        <div class="map-solution" style="background:rgba(255,152,0,0.15);color:#FF9800;">→ Marketing Automation</div>
+        <div class="map-service">✅ Email sequences, drip campaigns, chatbot integration</div>
+      </div>
+      <div class="map-row">
+        <div class="map-problem">❌ No AI service offering</div>
+        <div class="map-solution" style="background:rgba(255,152,0,0.15);color:#FF9800;">→ AI Integration Sprint</div>
+        <div class="map-service">✅ Build their own AI-powered products to upsell to clients</div>
+      </div>
+      <div class="map-row">
+        <div class="map-problem">❌ Missing analytics</div>
+        <div class="map-solution" style="background:rgba(255,152,0,0.15);color:#FF9800;">→ Business Intelligence</div>
+        <div class="map-service">✅ GA4, HubSpot dashboards, Looker for business reporting</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5-LINE SUMMARY -->
+  <div class="panel" id="panel-summary">
+    <div class="section-header">
+      <div class="section-icon-box" style="background:rgba(96,125,139,0.1);border:1px solid rgba(96,125,139,0.25);">📋</div>
+      <div>
+        <div class="section-title">5-Line Summary</div>
+        <div class="section-sub" style="color:#607D8B;">SYSINTELLI · B4 ANALYSIS</div>
+      </div>
+    </div>
+    <div class="summary">
+      <div class="summary-row">
+        <div class="summary-label" style="color:#607D8B;">What They Do</div>
+        <div class="summary-text">20-year-old IT services firm offering application dev, ODC setups, cloud, QA, and AI solutions to US enterprises from an India delivery model.</div>
+      </div>
+      <div class="summary-row">
+        <div class="summary-label" style="color:#607D8B;">How They Earn</div>
+        <div class="summary-text">Primarily T&amp;M project contracts and ODC management fees; emerging AI/ML work. Secondary revenue from ERP consulting and infra services.</div>
+      </div>
+      <div class="summary-row">
+        <div class="summary-label" style="color:#607D8B;">What's Broken</div>
+        <div class="summary-text">Website is effectively invisible to Google, positioning is generic, no social proof, no outbound funnel, ranked in bottom 5% of IT firms by market visibility.</div>
+      </div>
+      <div class="summary-row">
+        <div class="summary-label" style="color:#607D8B;">Biggest Opportunity</div>
+        <div class="summary-text">Fix SEO + launch AI practice + package managed services = potential to 3x inbound pipeline within 6 months.</div>
+      </div>
+      <div class="summary-row">
+        <div class="summary-label" style="color:#607D8B;">Where We Fit</div>
+        <div class="summary-text">We can rebuild their digital presence, implement a CRM/automation stack, and help them productize AI services — turning a referral-only business into a scalable growth engine.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SALES ANGLE -->
+  <div class="panel" id="panel-sales">
+    <div class="section-header">
+      <div class="section-icon-box" style="background:rgba(233,30,99,0.1);border:1px solid rgba(233,30,99,0.25);">🎯</div>
+      <div>
+        <div class="section-title">Sales Angle</div>
+        <div class="section-sub" style="color:#E91E63;">SYSINTELLI · B4 ANALYSIS</div>
+      </div>
+    </div>
+    <div class="sales">
+      <div class="sales-hook" style="background:rgba(233,30,99,0.08);border:1px solid rgba(233,30,99,0.3);">
+        <div class="sales-box-label" style="color:#E91E63;">Opening Line</div>
+        <div class="hook-text">"You've been building software for enterprises for 20 years — but your own website can't be found on Google. Let's fix that first."</div>
+      </div>
+      <div class="sales-box" style="border-left:3px solid #FF5252;">
+        <div class="sales-box-label" style="color:#FF5252;">Core Pain Point</div>
+        <div class="sales-box-text">Their core contradiction: they sell web development and digital transformation, yet their own site has zero SEO, no lead capture, and no social proof. This is a credibility gap that costs them deals every week.</div>
+      </div>
+      <div class="sales-box" style="border-left:3px solid #FFB347;">
+        <div class="sales-box-label" style="color:#FFB347;">Attention Grabber</div>
+        <div class="sales-box-text">Lead with the SEO audit — show them that their site returns nothing in Google for their own service keywords. This is instantly verifiable and impossible to dismiss.</div>
+      </div>
+      <div class="sales-box" style="border-left:3px solid #4CAF50;">
+        <div class="sales-box-label" style="color:#4CAF50;">Approach Sequence</div>
+        <ol class="sales-list">
+          <li>Open with a free website audit showing the JS rendering issue and zero organic keywords.</li>
+          <li>Frame it as: 'Your competitors are ranking for searches your ideal clients are making right now — you're invisible.'</li>
+          <li>Offer a quick win: 'We can fix this in 30 days and start generating inbound leads for the first time.'</li>
+          <li>Then bridge to CRM + automation: 'Once leads come in, you need a system to capture and nurture them.'</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /content -->
+
+<div class="footer">Generated by B4 Skill · Big 4 Strategy Framework · <span id="date"></span></div>
 
 <script>
-const data = {
-  what: `
-    <div class="card">
-      <b>Core Business:</b> IT services, cloud, QA, development
-    </div>
-    <div class="card">
-      <b>Target:</b> US enterprise clients
-    </div>
-    <div class="card">
-      <b>Model:</b> Offshore development center
-    </div>
-  `,
-  money: `
-    <div class="card">T&M Contracts (Primary)</div>
-    <div class="card">ODC Setup (Primary)</div>
-    <div class="card">Managed Services</div>
-  `,
-  weak: `
-    <div class="card">No SEO (JS site)</div>
-    <div class="card">No case studies</div>
-    <div class="card">Weak lead generation</div>
-  `,
-  opps: `
-    <div class="card">Fix website SEO</div>
-    <div class="card">Add CRM (HubSpot)</div>
-    <div class="card">Launch AI services</div>
-  `
-};
+  document.getElementById('date').textContent = new Date().toLocaleDateString();
 
-function show(section) {
-  document.getElementById("content").innerHTML = data[section];
+  const sections = [
+    { id: 'what',    color: '#00C9A7' },
+    { id: 'money',   color: '#FFB347' },
+    { id: 'good',    color: '#4CAF50' },
+    { id: 'weak',    color: '#FF5252' },
+    { id: 'leaks',   color: '#9C27B0' },
+    { id: 'opps',    color: '#2196F3' },
+    { id: 'pitch',   color: '#FF9800' },
+    { id: 'summary', color: '#607D8B' },
+    { id: 'sales',   color: '#E91E63' },
+  ];
 
-  document.querySelectorAll(".nav button").forEach(btn => {
-    btn.classList.remove("active");
+  const buttons = document.querySelectorAll('.nav-btn');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.target;
+      const sec = sections.find(s => s.id === target);
+
+      // Update buttons
+      buttons.forEach(b => {
+        b.classList.remove('active');
+        b.style.color = '#64748B';
+        b.style.borderBottomColor = 'transparent';
+        b.style.fontWeight = '500';
+      });
+      btn.classList.add('active');
+      btn.style.color = sec.color;
+      btn.style.borderBottomColor = sec.color;
+      btn.style.fontWeight = '700';
+
+      // Update panels
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + target).classList.add('active');
+    });
   });
-
-  event.target.classList.add("active");
-}
-
-document.getElementById("content").innerHTML = data.what;
 </script>
-
 </body>
 </html>
