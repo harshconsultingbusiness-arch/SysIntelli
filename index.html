@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>SysIntelli Analysis</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0A0F1E;
+      color: #fff;
+      margin: 0;
+    }
+    .header {
+      padding: 20px;
+      border-bottom: 1px solid #333;
+    }
+    .nav {
+      display: flex;
+      background: #111;
+    }
+    .nav button {
+      padding: 10px 15px;
+      border: none;
+      background: none;
+      color: #aaa;
+      cursor: pointer;
+    }
+    .nav button.active {
+      color: #00C9A7;
+      border-bottom: 2px solid #00C9A7;
+    }
+    .content {
+      padding: 20px;
+    }
+    .card {
+      background: #111;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>SysIntelli</h1>
+  <p>Big 4 Strategy Analysis</p>
+</div>
+
+<div class="nav">
+  <button onclick="show('what')" class="active">What They Do</button>
+  <button onclick="show('money')">Revenue</button>
+  <button onclick="show('weak')">Weakness</button>
+  <button onclick="show('opps')">Opportunities</button>
+</div>
+
+<div class="content" id="content"></div>
+
+<script>
+const data = {
+  what: `
+    <div class="card">
+      <b>Core Business:</b> IT services, cloud, QA, development
+    </div>
+    <div class="card">
+      <b>Target:</b> US enterprise clients
+    </div>
+    <div class="card">
+      <b>Model:</b> Offshore development center
+    </div>
+  `,
+  money: `
+    <div class="card">T&M Contracts (Primary)</div>
+    <div class="card">ODC Setup (Primary)</div>
+    <div class="card">Managed Services</div>
+  `,
+  weak: `
+    <div class="card">No SEO (JS site)</div>
+    <div class="card">No case studies</div>
+    <div class="card">Weak lead generation</div>
+  `,
+  opps: `
+    <div class="card">Fix website SEO</div>
+    <div class="card">Add CRM (HubSpot)</div>
+    <div class="card">Launch AI services</div>
+  `
+};
+
+function show(section) {
+  document.getElementById("content").innerHTML = data[section];
+
+  document.querySelectorAll(".nav button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  event.target.classList.add("active");
+}
+
+document.getElementById("content").innerHTML = data.what;
+</script>
+
+</body>
+</html>
